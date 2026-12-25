@@ -1,26 +1,51 @@
 <!-- export-addons-octowow -->
 # Bagnon — OctoWoW Forever
 
-Sacs, banque et banque de guilde réunis en une fenêtre, avec tri.
+Bagnon replaces the separate bag windows with one window for your bags, one for the bank and one for the guild bank, with search, sorting and a view of what your other characters own.
 
-## Utilisation
+Target client: OctoWoW Forever (interface 16001).
 
-- Tri des sacs adapté au serveur OctoWoW
+## How it works
+
+### Modules
+| Folder | Role |
+|---|---|
+| `BagBrother` | Shared core: item cache, frames, sorting, rules, settings |
+| `Bagnon` | The inventory window |
+| `Bagnon_Bank` | Bank window, loaded only when needed |
+| `Bagnon_GuildBank` | Guild bank window, loaded only when needed |
+| `Bagnon_Config` | Options menus, loaded only when needed |
+
+### Everyday use
+- Your usual bag keys open the single inventory window.
+- A search box filters items; bag slots can be shown or hidden.
+- **BagBrother** remembers the contents of bags, bank and money for each character, so you can consult them from anywhere or from another character, and item tooltips can show who owns how many.
+
+### Sorting
+The sort button reorganises the bags. On OctoWoW the server drops item moves that arrive too quickly, so this version:
+- performs **one move at a time**, every 0.3 s;
+- gives up after **90 seconds** so it can never loop for ever;
+- treats a stack the server refuses to merge as full and moves on;
+- puts the off-hand item (shield) back into the gear bag after a two-handed weapon removed it.
+
+Because of that pacing, sorting is slower than on an official server: this is expected.
+
+## Commands
+
+`/bagnon` or `/bgn`, followed by `bags` (or `inventory`), `bank`, `guild`, `vault`, `config` (or `options`), `reset` (wipes settings and cached data after confirmation), `version`.
 
 ## Installation
 
-1. Télécharger le dépôt (**Code → Download ZIP**) et le décompresser.
-2. Copier les dossiers `Bagnon`, `BagBrother`, `Bagnon_Bank`, `Bagnon_Config`, `Bagnon_GuildBank` dans `_forever_\Interface\AddOns`.
-3. Relancer complètement le jeu.
+1. On GitHub, use **Code → Download ZIP** and unzip it.
+2. Copy `Bagnon`, `BagBrother`, `Bagnon_Bank`, `Bagnon_Config`, `Bagnon_GuildBank` into `_forever_\Interface\AddOns` inside your game folder.
+3. Restart the game completely (a `/reload` is not enough for new files).
 
-Client visé : OctoWoW Forever.
+## Credits
 
-## Crédits
-
-Jaliborc et Tuller — version 12.1.20
+Jaliborc (João Cardoso) and Tuller — version 12.1.20.
 
 ## Licence
 
-All Rights Reserved.
+All Rights Reserved, as declared in the `.toc` files.
 
-Voir [CHANGELOG.md](CHANGELOG.md).
+See [CHANGELOG.md](CHANGELOG.md) for the history of this repository.

@@ -1,8 +1,13 @@
 # Changelog
 
-## 2026-12-25 — import OctoWoW Forever
+## 2026-12-25 — OctoWoW Forever adjustments and import
 
-- Tri : un seul déplacement à la fois, car le serveur abandonne les déplacements trop rapides.
-- Tri : arrêt au bout de 90 secondes pour éviter toute boucle sans fin.
-- Tri : les piles que le serveur refuse de fusionner sont considérées comme pleines.
-- Le bouclier retiré par une arme à deux mains retourne dans le sac d'équipement.
+### Changed
+- Sorting (`BagBrother/core/api/sorting.lua`) moves one item at a time (every 0.3 s) because the server abandons moves sent too fast.
+- Sorting stops after 90 seconds to rule out endless loops.
+- Stacks the server refuses to merge are treated as full.
+- The shield removed by equipping a two-handed weapon goes back to the gear bag.
+
+### Repository
+- Backup files are not part of the repository.
+- Added an English README describing how the addon works.
