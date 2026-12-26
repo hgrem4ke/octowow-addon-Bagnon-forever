@@ -10,7 +10,7 @@ end
 
 local FrameDefaults = {
 	enabled = true,
-	bagToggle = true, sort = true, serverSort = true, search = true, options = true, money = true, broker = true,
+	bagToggle = true, sort = true, serverSort = false, search = true, options = true, money = true, broker = true,
 	
 	strata = 'HIGH', alpha = 1, scale = 1,
 	color = {0, 0, 0, 0.5},

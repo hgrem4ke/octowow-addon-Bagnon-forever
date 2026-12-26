@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26
+
+- Bank sorting: "Server Sorting" is now off by default (`Bagnon/src/defaults.lua`), so the bank is sorted like the inventory, one move every 0.3 s. It can still be turned on by right-clicking the sort button.
+
 ## 2026-12-25 — OctoWoW Forever adjustments and import
 
 ### Changed
