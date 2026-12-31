@@ -7,6 +7,7 @@ local ADDON, Addon = ...
 local Sort = Addon:NewModule('Sorting', 'MutexDelay-1.0')
 local Search = LibStub('ItemSearch-1.3')
 local C = LibStub('C_Everywhere').Item
+local L = LibStub('AceLocale-3.0'):GetLocale(ADDON)
 
 Sort.Properties = {
 	'set',
@@ -29,12 +30,15 @@ function Sort:Start(target)
 end
 
 function Sort:Run()
-	-- OctoWoW: never loop forever
-	if self:CanRun() and GetTime() - self.started < 90 then
+	if not self:CanRun() then
+		self:Stop()
+	elseif GetTime() - self.started < 90 then
 		ClearCursor()
 		self:Iterate()
 	else
+		-- OctoWoW: never loop forever
 		self:Stop()
+		print('|cff33ff99' .. ADDON .. '|r ' .. L.SortTimeout)
 	end
 end
 
@@ -73,7 +77,7 @@ function Sort:Iterate()
 			local item = order[index]
 			item.sorted = true
 
-			if goal.item ~= item and self:Move(item.space, goal) then
+			if goal.item ~= item and not self:MoveRefused(item.space, goal) and self:Move(item.space, goal) then
 				-- OctoWoW: one move at a time, the server drops fast ones
 				self:Delay(0.3, 'Run')
 				do return end
@@ -91,15 +95,26 @@ end
 function Sort:MergeRefused(from, to)
 	if from.item.isLocked or to.item.isLocked then return false end
 	local key = table.concat({from.bag, from.slot, from.item.stackCount or 1, to.bag, to.slot, to.item.stackCount or 1}, ':')
-	local try = self.tries[key] or {count = 0, since = GetTime()}
-	self.tries[key] = try
-	try.count = try.count + 1
-	if try.count >= 4 and GetTime() - try.since >= 1 then
+	if self:Refused(key) then
 		local size = math.max(from.item.stackCount or 1, to.item.stackCount or 1)
 		self.full[to.item.itemID] = math.min(size, self.full[to.item.itemID] or size)
 		return true
 	end
 	return false
+end
+
+-- OctoWoW: when the server keeps refusing a plain move, leave that item in place and sort the others.
+function Sort:MoveRefused(from, to)
+	if from.item.isLocked or to.item.isLocked then return false end
+	return self:Refused(table.concat({'move', from.bag, from.slot, from.item.itemID, from.item.stackCount or 1, to.bag, to.slot, to.item.itemID or 0, to.item.stackCount or 1}, ':'))
+end
+
+-- OctoWoW: whether the same action was already tried 4 times, over at least 1 second, without changing anything.
+function Sort:Refused(key)
+	local try = self.tries[key] or {count = 0, since = GetTime()}
+	self.tries[key] = try
+	try.count = try.count + 1
+	return try.count >= 4 and GetTime() - try.since >= 1
 end
 
 function Sort:Stop()
@@ -371,7 +386,7 @@ do
 
 		local old = offhand
 		offhand = GetInventoryItemID('player', 17)
-		if event == 'PLAYER_EQUIPMENT_CHANGED' and old and not offhand then
+		if event == 'PLAYER_EQUIPMENT_CHANGED' and old and not offhand and Addon.sets.returnOffhand then
 			C_Timer.After(0.5, function()
 				local main = GetInventoryItemID('player', 16)
 				if main and select(4, Info(main)) == 'INVTYPE_2HWEAPON' then Store(old, 1) end

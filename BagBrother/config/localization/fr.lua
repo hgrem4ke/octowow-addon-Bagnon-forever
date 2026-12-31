@@ -32,6 +32,8 @@ L.DisplayBlizzardTip = 'Si activé, le panneau Blizzard par défaut sera affich�
 L.Locked = 'Bloquer la Position des Fenêtres'
 L.FlashFind = 'Activer Résultat Éclair'
 L.FlashFindTip = 'Si activé, Alt+Clic sur un objet fait briller tous les emplacements contenant le même objet.'
+L.ReturnOffhand = 'Ranger la Main Gauche Remplacée'
+L.ReturnOffhandTip = 'Si activé, équiper une arme à deux mains range l\'objet tenu en main gauche dans le sac qui contient votre équipement.'
 L.Tooltips = 'Info-bulles'
 
 -- frame options

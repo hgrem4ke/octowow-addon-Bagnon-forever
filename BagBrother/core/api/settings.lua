@@ -17,7 +17,7 @@ function Settings:OnLoad()
 		global = self:SetDefaults({}, self.ProfileDefaults),
 		profiles = {}, customRules = {},
 
-		resetPlayer = true, flashFind = true,
+		resetPlayer = true, flashFind = true, returnOffhand = true,
 		countItems = true, countGuild = true, countCurrency = true, 
 		depositAccount = true, depositReagents = true,
 		display = {

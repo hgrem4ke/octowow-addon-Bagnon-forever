@@ -24,15 +24,17 @@ Target client: OctoWoW Forever (interface 16001).
 ### Sorting
 The sort button reorganises the bags. On OctoWoW the server drops item moves that arrive too quickly, so this version:
 - performs **one move at a time**, every 0.3 s;
-- gives up after **90 seconds** so it can never loop for ever;
+- gives up after **90 seconds** so it can never loop for ever, and says so in the chat;
 - treats a stack the server refuses to merge as full and moves on;
-- puts the off-hand item (shield) back into the gear bag after a two-handed weapon removed it.
+- leaves an item in place when the server keeps refusing to move it, and sorts the others.
 
 Because of that pacing, sorting is slower than on an official server: this is expected.
 
+Separately from sorting, the off-hand item (shield) goes back into the gear bag after a two-handed weapon removed it. This can be turned off in the general options.
+
 ## Commands
 
-`/bagnon` or `/bgn`, followed by `bags` (or `inventory`), `bank`, `guild`, `vault`, `config` (or `options`), `reset` (wipes settings and cached data after confirmation), `version`.
+`/bagnon` or `/bgn`, followed by `bags` (or `inventory`), `bank`, `guild`, `config` (or `options`), `reset` (wipes settings and cached data after confirmation), `version`.
 
 ## Installation
 

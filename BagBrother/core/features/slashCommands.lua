@@ -16,7 +16,6 @@ do
 	_G['BINDING_HEADER_' .. ADDON_UPPER] = ADDON
 	_G['BINDING_NAME_' .. ADDON_UPPER .. '_TOGGLE'] = L.OpenBags
 	_G['BINDING_NAME_' .. ADDON_UPPER .. '_BANK_TOGGLE'] = L.OpenBank
-	_G['BINDING_NAME_' .. ADDON_UPPER .. '_VAULT_TOGGLE'] = L.OpenVault
 	_G['BINDING_NAME_' .. ADDON_UPPER .. '_GUILD_TOGGLE'] = L.OpenGuild
 end
 
@@ -37,8 +36,6 @@ function Slash.OnSlashCommand(cmd)
 		Addon.Frames:Toggle('bank')
 	elseif cmd == 'guild' then
 		Addon.Frames:Toggle('guild')
-	elseif cmd == 'vault' then
-		Addon.Frames:Toggle('vault')
 	elseif cmd == 'version' then
 		print('|cff33ff99' .. ADDON .. '|r version ' .. LibStub('C_Everywhere').AddOns.GetAddOnMetadata(ADDON, 'version'))
 	elseif cmd == 'config' or cmd == 'options' then
@@ -68,7 +65,6 @@ function Slash:PrintHelp()
 	self:Print('bags', L.CmdShowInventory)
 	self:Print('bank', L.CmdShowBank)
 	self:Print('guild', L.CmdShowGuild, Addon.LoadGuild)
-	self:Print('vault', L.CmdShowVault, Addon.LoadVault)
 	self:Print('config/options', L.CmdShowOptions)
 	self:Print('reset', L.CmdReset)
 	self:Print('version', L.CmdShowVersion)

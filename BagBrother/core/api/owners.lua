@@ -62,7 +62,7 @@ function Owners:OnLoad()
 	self.realms = {realm, unpack(GetAutoCompleteRealms())}
 	self.__index = function(t, k) return t.cache[k] or self[k] end
 
-	Addon.player = self:New(Addon.IsForever and (name .. ' ' .. surname) or name, realm)
+	Addon.player = self:New(Addon.IsForever and surname and (name .. ' ' .. surname) or name, realm)
 	for i, realm in ipairs(Addon.IsRetail and GetKeysArray(BrotherBags) or self.realms) do
 		for id, cache in pairs(realm ~= 'account' and BrotherBags[realm] or Addon.None) do
 			self:New(id, realm)
@@ -144,7 +144,7 @@ function Owners:SetProfile(profile)
 end
 
 function Owners:GetDisplayName(iconSize)
-	local name = self:IsTwin() and (self.name .. REALM_TAG:format(self.realm)) or self.name
+	local name = self:IsTwin() and (self.name .. REALM_TAG:format((self.realm:gsub('Harcore', 'Hardcore')))) or self.name
 	return self:GetIconMarkup(iconSize) .. ' '.. self:GetColorMarkup():format(name)
 end
 

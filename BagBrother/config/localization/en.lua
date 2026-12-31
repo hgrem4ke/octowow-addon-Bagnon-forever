@@ -37,6 +37,8 @@ L.DisplayBlizzardTip = 'If enabled, the default Blizzard UI bag panels will be d
 L.Locked = 'Lock Frames'
 L.FlashFind = 'Flash Find'
 L.FlashFindTip = 'If enabled, alt-clicking an item will flash all slots with that same item across frames.'
+L.ReturnOffhand = 'Store Replaced Off-Hand'
+L.ReturnOffhandTip = 'If enabled, equipping a two-handed weapon will move your off-hand item back to the bag that holds your gear.'
 L.Tooltips = 'Tooltips'
 
 -- frame options

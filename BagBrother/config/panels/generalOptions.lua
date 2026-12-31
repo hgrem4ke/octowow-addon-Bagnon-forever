@@ -11,6 +11,7 @@ function General:Populate()
 	self:AddCheck('locked')
 	self:AddCheck('displayBlizzard')
 	self:AddCheck('flashFind')
+	self:AddCheck('returnOffhand')
 
 	self:Add('Check', L.CharacterSpecific)
 		:SetCall('OnInput', function() self:ToggleGlobals() end)
